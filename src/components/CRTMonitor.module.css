@@ -1,0 +1,666 @@
+/* ═══════════════════════════════════════════════════════════════════════════
+   TELETEXT-85  —  CRT Monitor + Retro Remote  CSS Module
+   Two-column studio layout. CRT fills the left column; remote panel right.
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+/* ── Left column: CRT TV ────────────────────────────────────────────────── */
+
+.crtColumn {
+  flex: 1 1 0;
+  min-width: 0;
+  max-width: 760px;
+  width: 100%;
+}
+
+/* Outer plastic bezel — curved corners, deep shadow, inset ring */
+.bezel {
+  background: linear-gradient(160deg, #252545 0%, #111128 55%, #1c1c38 100%);
+  border-radius: 20px;
+  padding: 16px 16px 12px;
+  box-shadow:
+    0 0 0 3px #32325a,
+    0 0 0 7px #0c0c20,
+    0 12px 60px rgba(0, 0, 160, 0.55),
+    0 2px 8px  rgba(0, 0, 0, 0.9),
+    inset 0 1px 0 rgba(255,255,255,0.06),
+    inset 0 0 80px rgba(0, 0, 80, 0.35);
+  width: 100%;
+}
+
+/* ── Header bar (brand · page · icons · demo) ───────────────────────────── */
+
+.headerBar {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 10px;
+  background: #07071a;
+  border-radius: 8px 8px 0 0;
+  border-bottom: 1px solid #22224a;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.brandLabel {
+  color: var(--tt-cyan);
+  font-size: 11px;
+  font-weight: bold;
+  letter-spacing: 2.5px;
+  text-transform: uppercase;
+  white-space: nowrap;
+  text-shadow: var(--glow-cyan);
+}
+
+.pageInput {
+  display: flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.pageLabel {
+  color: var(--tt-yellow);
+  font-size: 11px;
+  font-weight: bold;
+}
+
+.pageDisplay {
+  background: #000;
+  color: var(--tt-green);
+  border: 1px solid #1a4a1a;
+  border-radius: 4px;
+  padding: 2px 8px;
+  font-family: 'Courier New', monospace;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 5px;
+  min-width: 60px;
+  text-align: center;
+  text-shadow: var(--glow-green);
+  box-shadow: inset 0 0 8px rgba(0,255,0,0.12);
+}
+
+.navBtn {
+  background: #1a1a35;
+  color: var(--tt-white);
+  border: 1px solid #3a3a60;
+  border-radius: 4px;
+  padding: 3px 9px;
+  font-size: 11px;
+  cursor: pointer;
+  transition: background 0.1s, border-color 0.1s;
+  line-height: 1;
+}
+.navBtn:hover  { background: #28285a; border-color: var(--tt-cyan); }
+.navBtn:active { background: #3a3a7a; }
+
+.iconBtn {
+  background: none;
+  border: 1px solid #3a3a60;
+  border-radius: 4px;
+  padding: 3px 7px;
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+  color: var(--tt-white);
+  line-height: 1;
+}
+.iconBtn:hover      { border-color: var(--tt-cyan); background: rgba(0,255,255,0.08); }
+.iconBtnActive      { border-color: var(--tt-cyan); background: rgba(0,255,255,0.18); box-shadow: 0 0 6px rgba(0,255,255,0.3); }
+
+.spacer { flex: 1; }
+
+.demoBtn {
+  background: linear-gradient(90deg, #7a0000, #cc0000);
+  color: var(--tt-white);
+  border: 1px solid #ff4040;
+  border-radius: 5px;
+  padding: 5px 12px;
+  font-size: 11px;
+  font-weight: bold;
+  cursor: pointer;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  transition: opacity 0.15s, box-shadow 0.15s;
+  box-shadow: 0 0 10px rgba(220, 0, 0, 0.6), inset 0 1px 0 rgba(255,120,120,0.3);
+  text-shadow: 0 0 8px rgba(255,100,100,0.9);
+}
+.demoBtn:hover    { opacity: 0.88; box-shadow: 0 0 18px rgba(220,0,0,0.8); }
+.demoBtn:disabled { background: #2a2a2a; border-color: #444; box-shadow: none; text-shadow: none; cursor: default; opacity: 0.55; }
+
+/* ── CRT Screen ─────────────────────────────────────────────────────────── */
+
+.screenWrap {
+  position: relative;
+  background: #000;
+  /* slight inward curve illusion via box-shadow */
+  box-shadow:
+    inset 0 0 40px rgba(0,0,80,0.6),
+    inset 0 0 4px  rgba(0,0,0,1);
+  overflow: hidden;
+}
+
+/* Scanline overlay */
+.screenWrap.scanlines::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: repeating-linear-gradient(
+    to bottom,
+    transparent        0px,
+    transparent        2px,
+    rgba(0,0,0,0.18)   2px,
+    rgba(0,0,0,0.18)   4px
+  );
+  pointer-events: none;
+  z-index: 10;
+}
+
+/* Vignette — darkens the extreme corners like a real CRT */
+.screenWrap::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at 50% 50%,
+    transparent 60%,
+    rgba(0,0,0,0.55) 100%
+  );
+  pointer-events: none;
+  z-index: 11;
+}
+
+.screen {
+  /* exact padding so the 40-char grid fills the full width */
+  padding: 8px 10px 10px;
+  background: #00000a;
+  position: relative;
+  /* ambient phosphor bloom */
+  box-shadow: inset 0 0 60px rgba(0,20,80,0.25);
+}
+
+/* ── Teletext frame rendering ─────────────────────────────────────────────
+   The key to filling the full width:
+   - font-size + letter-spacing tuned so 40 chars × char-width ≈ available px
+   - overflow-x hidden clips any stray rounding artefact
+   - white-space: pre preserves exact spacing
+   ──────────────────────────────────────────────────────────────────────── */
+
+.frameRows {
+  font-family: 'Courier New', Courier, monospace;
+  font-size: 1.18rem;        /* ~18.9px @ 16px root */
+  line-height: 1.32;
+  letter-spacing: 0.01em;
+  white-space: pre;
+  overflow-x: hidden;
+  width: 100%;
+  display: block;
+}
+
+.frameRow {
+  display: block;
+  min-height: 1.32em;
+  overflow: hidden;
+  white-space: pre;
+  width: 100%;
+}
+
+/* Phosphor text-shadow glow per colour */
+.row-white   { color: var(--tt-white);   text-shadow: var(--glow-white); }
+.row-cyan    { color: var(--tt-cyan);    text-shadow: var(--glow-cyan);  }
+.row-yellow  { color: var(--tt-yellow);  text-shadow: var(--glow-yellow);}
+.row-green   { color: var(--tt-green);   text-shadow: var(--glow-green); }
+.row-magenta { color: var(--tt-magenta); text-shadow: 0 0 6px rgba(255,0,255,0.7); }
+.row-red     { color: var(--tt-red);     text-shadow: 0 0 6px rgba(255,32,32,0.8); }
+.row-blue    { color: var(--tt-blue);    text-shadow: 0 0 6px rgba(64,64,255,0.8); }
+.row-black   { color: #666; }
+
+/* Title row: cyan block banner, double-height-style using padding + bold */
+.titleRow {
+  color: #000;
+  background: var(--tt-cyan);
+  font-weight: bold;
+  display: block;
+  padding: 3px 4px 2px;
+  letter-spacing: 0.08em;
+  /* subtle inner glow mimics double-height block character */
+  box-shadow: inset 0 -2px 0 rgba(0,0,0,0.25), 0 0 10px rgba(0,255,255,0.4);
+  text-shadow: none;
+}
+
+/* ── Glitch mode (P666) ─────────────────────────────────────────────────── */
+
+.glitch .frameRow:nth-child(odd)  { opacity: 0.9; }
+.glitch .frameRow:nth-child(3n)   { color: var(--tt-magenta); text-shadow: 0 0 8px rgba(255,0,255,0.9); }
+.glitch .frameRow:nth-child(5n)   { letter-spacing: 0.06em; }
+.glitch .frameRow:nth-child(7n)   { transform: translateX(3px); }
+.glitch .frameRow:nth-child(11n)  { transform: translateX(-2px) skewX(-1deg); }
+.glitch .titleRow                 { background: var(--tt-red); color: #000; box-shadow: 0 0 14px rgba(255,0,0,0.6); }
+
+@keyframes glitchFlicker {
+  0%   { opacity: 1; }
+  91%  { opacity: 1; }
+  92%  { opacity: 0.25; }
+  93%  { opacity: 1; }
+  96%  { opacity: 0.6; }
+  97%  { opacity: 1; }
+  100% { opacity: 1; }
+}
+.glitch { animation: glitchFlicker 3.4s infinite; }
+
+/* ── Fastext bar ─────────────────────────────────────────────────────────── */
+
+.fastextBar {
+  display: flex;
+  gap: 2px;
+  margin-top: 2px;
+}
+
+.fastextBtn {
+  flex: 1;
+  padding: 6px 4px;
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
+  letter-spacing: 0.4px;
+  text-align: center;
+  transition: filter 0.1s, transform 0.07s;
+  border-radius: 2px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.fastextBtn:hover  { filter: brightness(1.35); transform: translateY(-1px); }
+.fastextBtn:active { filter: brightness(0.75); transform: translateY(0); }
+
+.fastext-red    { background: var(--tt-red);    color: #fff; text-shadow: 0 0 6px rgba(255,80,80,0.8); }
+.fastext-green  { background: var(--tt-green);  color: #000; }
+.fastext-yellow { background: var(--tt-yellow); color: #000; }
+.fastext-blue   { background: var(--tt-blue);   color: #fff; text-shadow: 0 0 6px rgba(80,80,255,0.8); }
+
+/* ── Minimal bottom HUD under the CRT (bytesize + sub-page only) ─────────── */
+
+.hudBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 5px 10px;
+  background: #05050e;
+  border-radius: 0 0 8px 8px;
+  border-top: 1px solid #1a1a3a;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hudBytes {
+  color: #666;
+  font-size: 10px;
+  white-space: nowrap;
+}
+
+.hudSaving {
+  color: var(--tt-green);
+  font-size: 10px;
+  font-weight: bold;
+  white-space: nowrap;
+  text-shadow: var(--glow-green);
+}
+
+.pbtBadge {
+  background: #001500;
+  border: 1px solid #00cc00;
+  border-radius: 20px;
+  padding: 2px 10px;
+  color: var(--tt-green);
+  font-size: 10px;
+  font-weight: bold;
+  white-space: nowrap;
+  box-shadow: 0 0 6px rgba(0,255,0,0.25);
+}
+
+/* ── P300 compressor panel ─────────────────────────────────────────────────── */
+
+.compressorArea {
+  background: #030310;
+  border: 1px solid #22224a;
+  border-top: none;
+  padding: 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+}
+
+.compressorLabel {
+  color: var(--tt-yellow);
+  font-size: 10.5px;
+  font-weight: bold;
+  letter-spacing: 0.5px;
+  text-shadow: var(--glow-yellow);
+}
+
+.compressorTextarea {
+  width: 100%;
+  min-height: 72px;
+  background: #000;
+  color: var(--tt-white);
+  border: 1px solid #3a3a60;
+  border-radius: 4px;
+  padding: 7px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  resize: vertical;
+  outline: none;
+  transition: border-color 0.15s;
+}
+.compressorTextarea:focus { border-color: var(--tt-cyan); box-shadow: 0 0 8px rgba(0,255,255,0.15); }
+
+.compressorActions {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.compressBtn {
+  background: linear-gradient(180deg, #00cc00, #008800);
+  color: #000;
+  border: none;
+  border-radius: 4px;
+  padding: 5px 16px;
+  font-weight: bold;
+  font-size: 12px;
+  cursor: pointer;
+  font-family: 'Courier New', monospace;
+  letter-spacing: 1px;
+  box-shadow: 0 0 8px rgba(0,200,0,0.4);
+  transition: filter 0.1s;
+}
+.compressBtn:hover { filter: brightness(1.2); }
+
+.compressorStats {
+  color: #666;
+  font-size: 10px;
+}
+
+.subPageNav {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 11px;
+  color: var(--tt-cyan);
+}
+
+.subPageBtn {
+  background: #101028;
+  color: var(--tt-cyan);
+  border: 1px solid var(--tt-cyan);
+  border-radius: 3px;
+  padding: 2px 9px;
+  cursor: pointer;
+  font-size: 12px;
+  transition: background 0.1s;
+}
+.subPageBtn:hover    { background: rgba(0,255,255,0.1); }
+.subPageBtn:disabled { opacity: 0.25; cursor: default; }
+
+/* ═══════════════════════════════════════════════════════════════════════════
+   Right column: Retro Remote + Telemetry panel
+   ═══════════════════════════════════════════════════════════════════════════ */
+
+.remotePanel {
+  flex: 0 0 290px;
+  width: 290px;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+@media (max-width: 860px) {
+  .remotePanel { flex: none; width: 100%; }
+}
+
+/* Each card inside the right panel */
+.remoteCard {
+  background: linear-gradient(160deg, #161630 0%, #0e0e22 100%);
+  border: 1px solid #2a2a4e;
+  border-radius: 14px;
+  padding: 14px;
+  box-shadow: 0 4px 24px rgba(0,0,80,0.4), inset 0 1px 0 rgba(255,255,255,0.04);
+}
+
+.remoteCardTitle {
+  color: var(--tt-cyan);
+  font-size: 10px;
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+  text-shadow: var(--glow-cyan);
+  border-bottom: 1px solid #22224a;
+  padding-bottom: 6px;
+}
+
+/* ── Page display inside remote ──────────────────────────────────────────── */
+
+.remotePageDisplay {
+  background: #000;
+  color: var(--tt-green);
+  border: 1px solid #1a4a1a;
+  border-radius: 6px;
+  padding: 6px 0;
+  font-family: 'Courier New', monospace;
+  font-size: 28px;
+  font-weight: bold;
+  letter-spacing: 8px;
+  text-align: center;
+  margin-bottom: 10px;
+  text-shadow: var(--glow-green);
+  box-shadow: inset 0 0 16px rgba(0,255,0,0.1), 0 0 10px rgba(0,255,0,0.1);
+}
+
+/* ── Numeric keypad ──────────────────────────────────────────────────────── */
+
+.keypad {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 5px;
+  margin-bottom: 8px;
+}
+
+.key {
+  height: 44px;
+  background: linear-gradient(180deg, #252550 0%, #15153a 100%);
+  color: var(--tt-white);
+  border: 1px solid #3a3a68;
+  border-radius: 7px;
+  font-family: 'Courier New', monospace;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.08s, transform 0.07s, box-shadow 0.08s;
+  user-select: none;
+  box-shadow: 0 3px 0 #0a0a20, inset 0 1px 0 rgba(255,255,255,0.08);
+}
+.key:hover  {
+  background: linear-gradient(180deg, #303068 0%, #1e1e50 100%);
+  box-shadow: 0 3px 0 #0a0a20, 0 0 8px rgba(0,255,255,0.2), inset 0 1px 0 rgba(255,255,255,0.1);
+}
+.key:active {
+  transform: translateY(2px);
+  box-shadow: 0 1px 0 #0a0a20, inset 0 1px 2px rgba(0,0,0,0.5);
+}
+
+.keyClr  { color: var(--tt-yellow); font-size: 12px; letter-spacing: 0.5px; }
+.keyGo   { background: linear-gradient(180deg, #004400, #002800); color: var(--tt-green); font-size: 13px; box-shadow: 0 3px 0 #001000, 0 0 10px rgba(0,200,0,0.3); border-color: #336633; }
+.keyGo:hover { background: linear-gradient(180deg, #005500, #003300); box-shadow: 0 3px 0 #001000, 0 0 16px rgba(0,255,0,0.4); }
+
+/* ── Channel shortcuts ───────────────────────────────────────────────────── */
+
+.channelBtns {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.channelBtn {
+  background: #0e0e22;
+  border: 1px solid #2a2a4e;
+  border-radius: 6px;
+  padding: 6px 10px;
+  color: var(--tt-white);
+  font-family: 'Courier New', monospace;
+  font-size: 11px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  transition: background 0.1s, border-color 0.1s;
+  text-align: left;
+}
+.channelBtn:hover { background: #1a1a3a; border-color: var(--tt-cyan); }
+.channelBtn:active { background: #22224a; }
+
+.channelBtnPage {
+  color: var(--tt-cyan);
+  font-weight: bold;
+  font-size: 12px;
+  min-width: 36px;
+  text-shadow: var(--glow-cyan);
+}
+.channelBtnLabel { color: #aaa; font-size: 10.5px; }
+
+/* Active channel highlight */
+.channelBtnActive {
+  background: #0a1a2a;
+  border-color: var(--tt-cyan);
+  box-shadow: 0 0 8px rgba(0,255,255,0.2), inset 0 0 12px rgba(0,255,255,0.05);
+}
+.channelBtnActive .channelBtnLabel { color: var(--tt-white); }
+
+/* ── Bandwidth comparison bar ────────────────────────────────────────────── */
+
+.bwCard {
+  /* inherits .remoteCard */
+}
+
+.bwRow {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.bwLabel {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  color: #888;
+  margin-bottom: 2px;
+}
+
+.bwLabelLeft  { color: var(--tt-red);   font-weight: bold; }
+.bwLabelRight { color: var(--tt-green); font-weight: bold; }
+
+.bwBarTrack {
+  width: 100%;
+  height: 10px;
+  background: #0a0a1a;
+  border: 1px solid #2a2a4a;
+  border-radius: 5px;
+  overflow: hidden;
+  position: relative;
+}
+
+/* The teletext fill — tiny sliver on the left */
+.bwBarFill {
+  position: absolute;
+  left: 0; top: 0; bottom: 0;
+  background: linear-gradient(90deg, var(--tt-green), #00aa00);
+  border-radius: 5px;
+  box-shadow: 0 0 6px rgba(0,255,0,0.5);
+  /* width set inline */
+}
+
+.bwNumbers {
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  margin-top: 4px;
+}
+
+.bwModern   { color: var(--tt-red);    font-weight: bold; }
+.bwTeletext { color: var(--tt-green);  font-weight: bold; }
+
+.bwSavings {
+  text-align: center;
+  font-size: 11px;
+  font-weight: bold;
+  color: var(--tt-yellow);
+  text-shadow: var(--glow-yellow);
+  margin-top: 6px;
+  letter-spacing: 0.5px;
+}
+
+/* ── PBT Telemetry card ──────────────────────────────────────────────────── */
+
+.pbtCard {
+  /* inherits .remoteCard */
+  border-color: #0a3a0a;
+  box-shadow: 0 0 20px rgba(0,180,0,0.15), inset 0 0 30px rgba(0,80,0,0.1);
+}
+
+.pbtCardTitle {
+  /* inherits .remoteCardTitle but green */
+  color: var(--tt-green);
+  text-shadow: var(--glow-green);
+  border-bottom-color: #0a3a0a;
+}
+
+.pbtRows {
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+}
+
+.pbtRow {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 11px;
+}
+
+.pbtDot {
+  width: 7px; height: 7px;
+  border-radius: 50%;
+  background: var(--tt-green);
+  box-shadow: 0 0 6px rgba(0,255,0,0.8);
+  flex-shrink: 0;
+}
+
+.pbtRowLabel {
+  color: #aaa;
+  flex: 1;
+  font-size: 10.5px;
+}
+
+.pbtRowPass {
+  color: var(--tt-green);
+  font-weight: bold;
+  font-size: 10.5px;
+  text-shadow: var(--glow-green);
+}
+
+.pbtTotal {
+  margin-top: 10px;
+  text-align: center;
+  font-size: 12px;
+  font-weight: bold;
+  color: var(--tt-green);
+  text-shadow: var(--glow-green);
+  border-top: 1px solid #0a3a0a;
+  padding-top: 8px;
+  letter-spacing: 0.5px;
+}

@@ -1,0 +1,27 @@
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --tt-black:    #000000;
+  --tt-red:      #ff2020;
+  --tt-green:    #00ff00;
+  --tt-yellow:   #ffff00;
+  --tt-blue:     #4040ff;
+  --tt-magenta:  #ff00ff;
+  --tt-cyan:     #00ffff;
+  --tt-white:    #ffffff;
+  --tt-bg:       #0a0a1a;
+  --tt-bezel:    #1a1a2e;
+  --tt-screen:   #050510;
+  /* phosphor glow intensities */
+  --glow-cyan:   0 0 6px rgba(0,255,255,0.7), 0 0 12px rgba(0,255,255,0.3);
+  --glow-green:  0 0 6px rgba(0,255,0,0.7),   0 0 12px rgba(0,255,0,0.3);
+  --glow-yellow: 0 0 6px rgba(255,255,0,0.7), 0 0 12px rgba(255,255,0,0.3);
+  --glow-white:  0 0 4px rgba(255,255,255,0.5);
+  font-family: 'Courier New', Courier, monospace;
+}
+
+body {
+  background: radial-gradient(ellipse at 50% 0%, #0d1030 0%, #050510 60%);
+  color: var(--tt-white);
+  min-height: 100vh;
+}

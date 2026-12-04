@@ -1,0 +1,13 @@
+{
+  "name": "Run PBT on Engine Save",
+  "description": "Runs the full Vitest + fast-check PBT suite whenever a file under src/engine/ is saved, ensuring grid invariants stay green after every engine change.",
+  "event": "file:save",
+  "filters": {
+    "pathPattern": "src/engine/**"
+  },
+  "action": {
+    "type": "command",
+    "command": "npm test",
+    "cwd": "${workspaceRoot}"
+  }
+}

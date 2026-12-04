@@ -1,0 +1,19 @@
+/* ── Studio two-column layout ─────────────────────────────────────────────── */
+
+.studio {
+  display: flex;
+  align-items: flex-start;
+  gap: 24px;
+  min-height: 100vh;
+  padding: 28px 20px 48px;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+@media (max-width: 860px) {
+  .studio {
+    flex-direction: column;
+    padding: 16px 10px 36px;
+    gap: 16px;
+  }
+}
