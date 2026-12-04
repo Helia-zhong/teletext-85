@@ -5,10 +5,10 @@
   "description": "Resurrecting 1980s Broadcast Teletext (CEEFAX/Minitel) as a <2 KB/page AI Research & Knowledge Terminal",
   "type": "module",
   "scripts": {
-    "dev": "node_modules\\.bin\\vite.cmd",
-    "build": "node_modules\\.bin\\tsc.cmd -b && node_modules\\.bin\\vite.cmd build",
-    "preview": "node_modules\\.bin\\vite.cmd preview",
-    "test": "node_modules\\.bin\\vitest.cmd run"
+    "dev": "vite",
+    "build": "tsc -b && vite build",
+    "preview": "vite preview",
+    "test": "vitest run"
   },
   "dependencies": {
     "react": "^18.3.1",
